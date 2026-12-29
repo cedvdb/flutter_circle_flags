@@ -26,7 +26,7 @@ flutter test
 | `lib/src/flag.dart` | **Generated**, the list of available ISO codes |
 | `assets/svg/` | The flags that are bundled with the package and published |
 | `assets/svg_hatscripts/` | Pristine upstream [hatscripts/circle-flags][upstream] copy, kept around to curate `assets/svg/` from. Not bundled and not published, see `assets/.pubignore` |
-| `tool/generate_flag.dart` | Regenerates `lib/src/flag.dart` from `assets/svg/` |
+| `tool/generate_flag.dart` | Removes the circle mask of the flags in `assets/svg/` and regenerates `lib/src/flag.dart` from them |
 | `test/` | Test suite, run with `flutter test` |
 | `example/` | Small app that uses the package |
 
@@ -38,13 +38,18 @@ flutter test
 exposed as a `Flag` constant and shipped with the package.
 
 1. Add, replace or delete a file in `assets/svg/`.
-2. Regenerate the constants:
+2. Remove the circle mask and regenerate the constants:
 
    ```bash
    dart run tool/generate_flag.dart
    ```
 
 3. Commit the asset together with the regenerated `lib/src/flag.dart`.
+
+**Circle mask.** Upstream flags are masked to a circle inside the svg. The
+generator removes that mask, because `CircleFlag` clips the flag to its `shape`
+and a masked flag can only be round. It refuses to run on any other mask, that
+one has to be removed by hand.
 
 **File name rules.** A flag file name has to be lower case and, once upper
 cased, a valid Dart identifier. That is what makes `CircleFlag('us')`,
