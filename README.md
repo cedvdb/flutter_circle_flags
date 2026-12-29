@@ -48,7 +48,23 @@ flag.
 
 # Overwriting or adding custom flags
 
-Some users have expressed their need to change some flags due to political reasons, or stylistic reasons. You might also wish to add your own flags. To do so refer to this issue: https://github.com/cedvdb/phone_form_field/issues/222
+You can replace a flag, or add one that is missing, from your own app:
+
+1. Create the folder `packages/circle_flags/assets/svg/` at the root of your app,
+   next to `pubspec.yaml`.
+2. Add your svg files to it, named after the code in lower case. For example
+   `sa.svg` replaces the flag of `CircleFlag('sa')` and `es-ct.svg` adds
+   `CircleFlag('es-ct')`. Use square svgs, `CircleFlag` takes care of the shape.
+3. Declare the folder in the `pubspec.yaml` of your app:
+
+```yaml
+flutter:
+  assets:
+    - packages/circle_flags/assets/svg/
+```
+
+Every other flag still comes from this package. Flags that you add have no `Flag`
+constant, use their code instead.
 
 # Contributing & issues
 
