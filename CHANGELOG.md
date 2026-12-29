@@ -1,4 +1,5 @@
 ## [Unreleased]
+* synced 31 flags with hatscripts, among them the new flag of Syria
 * fixed `shape`, every flag was cut to a circle since 5.0.0: `shape: null` shows
   a square flag again and custom shapes are followed. Flags are still round by
   default
