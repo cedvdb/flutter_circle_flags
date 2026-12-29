@@ -1,3 +1,6 @@
+## [Unreleased]
+* synced 31 flags with hatscripts, among them the new flag of Syria
+
 ## [7.0.0]
 * [Breaking] removed the public `CircleFlag.cache` field, preloading goes through
   `CircleFlag.preload` instead. `CircleFlag.preload` is now typed `Future<void>`
