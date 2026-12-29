@@ -1,3 +1,9 @@
+## [Unreleased]
+* fixed `shape`, every flag was cut to a circle since 5.0.0: `shape: null` shows
+  a square flag again and custom shapes are followed. Flags are still round by
+  default
+* the flag generator removes the circle mask of the upstream flags
+
 ## [7.0.0]
 * [Breaking] removed the public `CircleFlag.cache` field, preloading goes through
   `CircleFlag.preload` instead. `CircleFlag.preload` is now typed `Future<void>`

@@ -1,6 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:circle_flags/circle_flags.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -36,6 +39,32 @@ void main() {
       await tester.pumpWidget(CircleFlag('us', shape: null));
 
       expect(find.byType(ClipPath), findsNothing);
+    });
+
+    testWidgets('paints the corners according to shape', (tester) async {
+      const isoCodes = ['br', 'de', 'fr'];
+      await tester.runAsync(() => CircleFlag.preload(isoCodes));
+
+      for (final isoCode in isoCodes) {
+        expect(
+          await _cornerAlphas(tester, CircleFlag(isoCode)),
+          everyElement(0),
+          reason: '$isoCode is round by default',
+        );
+        expect(
+          await _cornerAlphas(tester, CircleFlag(isoCode, shape: null)),
+          everyElement(255),
+          reason: '$isoCode is square without a shape',
+        );
+        expect(
+          await _cornerAlphas(
+            tester,
+            CircleFlag(isoCode, shape: const RoundedRectangleBorder()),
+          ),
+          everyElement(255),
+          reason: '$isoCode follows a custom shape',
+        );
+      }
     });
 
     testWidgets('is excluded from semantics by default', (tester) async {
@@ -132,6 +161,17 @@ void main() {
       }
     });
 
+    test('no flag has a mask, the shape is up to CircleFlag', () {
+      // Upstream flags are masked to a circle, which would make
+      // `CircleFlag.shape` useless. tool/generate_flag.dart removes the mask.
+      final masked = [
+        for (final file in Directory('assets/svg').listSync().whereType<File>())
+          if (file.readAsStringSync().contains('mask')) file.path,
+      ];
+
+      expect(masked, isEmpty, reason: 'run dart run tool/generate_flag.dart');
+    });
+
     test('an unknown iso code falls back to the "?" flag', () async {
       final unknown = await CircleFlag('zz').loader.loadBytes(null);
       final fallback = await CircleFlag('xx').loader.loadBytes(null);
@@ -160,6 +200,40 @@ void main() {
       expect((loader as SvgBytesLoader).bytes, _customUsSvg);
     });
   });
+}
+
+/// Renders [flag] and returns the alpha of a pixel in each of its 4 corners.
+Future<List<int>> _cornerAlphas(WidgetTester tester, CircleFlag flag) async {
+  final key = GlobalKey();
+  await tester.pumpWidget(
+    Center(
+      child: RepaintBoundary(key: key, child: flag),
+    ),
+  );
+  // Let flutter_svg decode the flag, which needs real async work.
+  await tester.runAsync(
+    () => Future<void>.delayed(const Duration(milliseconds: 50)),
+  );
+  await tester.pumpAndSettle();
+
+  final boundary =
+      key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  final alphas = await tester.runAsync(() async {
+    final image = await boundary.toImage();
+    final pixels = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+    int alphaAt(int x, int y) =>
+        pixels!.getUint8((y * image.width + x) * 4 + 3);
+
+    // Transparent corners mean nothing if the flag was not painted at all.
+    expect(alphaAt(image.width ~/ 2, image.height ~/ 2), 255);
+
+    const inset = 1;
+    return [
+      for (final y in [inset, image.height - 1 - inset])
+        for (final x in [inset, image.width - 1 - inset]) alphaAt(x, y),
+    ];
+  });
+  return alphas!;
 }
 
 /// A minimal square svg, used to prove that a custom asset bundle is read.
