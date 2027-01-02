@@ -14,6 +14,7 @@ abstract class Flag {
     AL,
     AM,
     AO,
+    AQ,
     AR,
     AS,
     AT,
@@ -34,13 +35,18 @@ abstract class Flag {
     BM,
     BN,
     BO,
+    BQ_BO,
+    BQ_SA,
+    BQ_SE,
     BQ,
     BR,
     BS,
     BT,
+    BV,
     BW,
     BY,
     BZ,
+    CA_BC,
     CA,
     CC,
     CD,
@@ -66,13 +72,22 @@ abstract class Flag {
     DM,
     DO,
     DZ,
+    EC_W,
     EC,
     EE,
     EG,
     EH,
     ER,
+    ES_CE,
+    ES_CN,
+    ES_CT,
+    ES_GA,
+    ES_IB,
+    ES_ML,
+    ES_PV,
     ES,
     ET,
+    EU,
     FI,
     FJ,
     FK,
@@ -80,8 +95,13 @@ abstract class Flag {
     FO,
     FR,
     GA,
+    GB_ENG,
+    GB_ORK,
+    GB_SCT,
+    GB_WLS,
     GB,
     GD,
+    GE_AB,
     GE,
     GF,
     GG,
@@ -93,11 +113,13 @@ abstract class Flag {
     GP,
     GQ,
     GR,
+    GS,
     GT,
     GU,
     GW,
     GY,
     HK,
+    HM,
     HN,
     HR,
     HT,
@@ -111,6 +133,8 @@ abstract class Flag {
     IQ,
     IR,
     IS,
+    IT_82,
+    IT_88,
     IT,
     JE,
     JM,
@@ -182,8 +206,11 @@ abstract class Flag {
     PK,
     PL,
     PM,
+    PN,
     PR,
     PS,
+    PT_20,
+    PT_30,
     PT,
     PW,
     PY,
@@ -199,6 +226,9 @@ abstract class Flag {
     SD,
     SE,
     SG,
+    SH_AC,
+    SH_HL,
+    SH_TA,
     SH,
     SI,
     SJ,
@@ -217,6 +247,7 @@ abstract class Flag {
     TA,
     TC,
     TD,
+    TF,
     TG,
     TH,
     TJ,
@@ -232,6 +263,8 @@ abstract class Flag {
     TZ,
     UA,
     UG,
+    UM,
+    US_HI,
     US,
     UY,
     UZ,
@@ -262,6 +295,7 @@ abstract class Flag {
   static const String AL = 'al';
   static const String AM = 'am';
   static const String AO = 'ao';
+  static const String AQ = 'aq';
   static const String AR = 'ar';
   static const String AS = 'as';
   static const String AT = 'at';
@@ -282,13 +316,18 @@ abstract class Flag {
   static const String BM = 'bm';
   static const String BN = 'bn';
   static const String BO = 'bo';
+  static const String BQ_BO = 'bq-bo';
+  static const String BQ_SA = 'bq-sa';
+  static const String BQ_SE = 'bq-se';
   static const String BQ = 'bq';
   static const String BR = 'br';
   static const String BS = 'bs';
   static const String BT = 'bt';
+  static const String BV = 'bv';
   static const String BW = 'bw';
   static const String BY = 'by';
   static const String BZ = 'bz';
+  static const String CA_BC = 'ca-bc';
   static const String CA = 'ca';
   static const String CC = 'cc';
   static const String CD = 'cd';
@@ -314,13 +353,22 @@ abstract class Flag {
   static const String DM = 'dm';
   static const String DO = 'do';
   static const String DZ = 'dz';
+  static const String EC_W = 'ec-w';
   static const String EC = 'ec';
   static const String EE = 'ee';
   static const String EG = 'eg';
   static const String EH = 'eh';
   static const String ER = 'er';
+  static const String ES_CE = 'es-ce';
+  static const String ES_CN = 'es-cn';
+  static const String ES_CT = 'es-ct';
+  static const String ES_GA = 'es-ga';
+  static const String ES_IB = 'es-ib';
+  static const String ES_ML = 'es-ml';
+  static const String ES_PV = 'es-pv';
   static const String ES = 'es';
   static const String ET = 'et';
+  static const String EU = 'eu';
   static const String FI = 'fi';
   static const String FJ = 'fj';
   static const String FK = 'fk';
@@ -328,8 +376,13 @@ abstract class Flag {
   static const String FO = 'fo';
   static const String FR = 'fr';
   static const String GA = 'ga';
+  static const String GB_ENG = 'gb-eng';
+  static const String GB_ORK = 'gb-ork';
+  static const String GB_SCT = 'gb-sct';
+  static const String GB_WLS = 'gb-wls';
   static const String GB = 'gb';
   static const String GD = 'gd';
+  static const String GE_AB = 'ge-ab';
   static const String GE = 'ge';
   static const String GF = 'gf';
   static const String GG = 'gg';
@@ -341,11 +394,13 @@ abstract class Flag {
   static const String GP = 'gp';
   static const String GQ = 'gq';
   static const String GR = 'gr';
+  static const String GS = 'gs';
   static const String GT = 'gt';
   static const String GU = 'gu';
   static const String GW = 'gw';
   static const String GY = 'gy';
   static const String HK = 'hk';
+  static const String HM = 'hm';
   static const String HN = 'hn';
   static const String HR = 'hr';
   static const String HT = 'ht';
@@ -359,6 +414,8 @@ abstract class Flag {
   static const String IQ = 'iq';
   static const String IR = 'ir';
   static const String IS = 'is';
+  static const String IT_82 = 'it-82';
+  static const String IT_88 = 'it-88';
   static const String IT = 'it';
   static const String JE = 'je';
   static const String JM = 'jm';
@@ -430,8 +487,11 @@ abstract class Flag {
   static const String PK = 'pk';
   static const String PL = 'pl';
   static const String PM = 'pm';
+  static const String PN = 'pn';
   static const String PR = 'pr';
   static const String PS = 'ps';
+  static const String PT_20 = 'pt-20';
+  static const String PT_30 = 'pt-30';
   static const String PT = 'pt';
   static const String PW = 'pw';
   static const String PY = 'py';
@@ -447,6 +507,9 @@ abstract class Flag {
   static const String SD = 'sd';
   static const String SE = 'se';
   static const String SG = 'sg';
+  static const String SH_AC = 'sh-ac';
+  static const String SH_HL = 'sh-hl';
+  static const String SH_TA = 'sh-ta';
   static const String SH = 'sh';
   static const String SI = 'si';
   static const String SJ = 'sj';
@@ -465,6 +528,7 @@ abstract class Flag {
   static const String TA = 'ta';
   static const String TC = 'tc';
   static const String TD = 'td';
+  static const String TF = 'tf';
   static const String TG = 'tg';
   static const String TH = 'th';
   static const String TJ = 'tj';
@@ -480,6 +544,8 @@ abstract class Flag {
   static const String TZ = 'tz';
   static const String UA = 'ua';
   static const String UG = 'ug';
+  static const String UM = 'um';
+  static const String US_HI = 'us-hi';
   static const String US = 'us';
   static const String UY = 'uy';
   static const String UZ = 'uz';

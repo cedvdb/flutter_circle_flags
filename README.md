@@ -23,6 +23,11 @@ to view all flags https://hatscripts.github.io/circle-flags/gallery
 CircleFlag('us');
 CircleFlag('fr');
 CircleFlag(Flag.US);
+
+// some regions and the European Union have a flag too
+CircleFlag('es-ct');
+CircleFlag(Flag.ES_CT);
+CircleFlag('eu');
 ```
 
 # Preloading
@@ -53,8 +58,8 @@ You can replace a flag, or add one that is missing, from your own app:
 1. Create the folder `packages/circle_flags/assets/svg/` at the root of your app,
    next to `pubspec.yaml`.
 2. Add your svg files to it, named after the code in lower case. For example
-   `sa.svg` replaces the flag of `CircleFlag('sa')` and `es-ct.svg` adds
-   `CircleFlag('es-ct')`. Use square svgs, `CircleFlag` takes care of the shape.
+   `sa.svg` replaces the flag of `CircleFlag('sa')` and `us-ca.svg` adds
+   `CircleFlag('us-ca')`. Use square svgs, `CircleFlag` takes care of the shape.
 3. Declare the folder in the `pubspec.yaml` of your app:
 
 ```yaml
