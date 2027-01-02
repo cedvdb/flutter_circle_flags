@@ -1,4 +1,4 @@
-## [Unreleased]
+## [7.0.1]
 * added 33 flags, most of them were removed in 5.0.0: `eu`, the missing countries
   (`aq`, `bv`, `gs`, `hm`, `pn`, `tf`, `um`) and 25 regions such as `es-ct` and
   `gb-eng`. They are part of `Flag.values` too, so it is no longer a list of
