@@ -135,10 +135,14 @@ void main() {
   group('Flag', () {
     test('codes are lower case and identifier safe', () {
       // `CircleFlag` lower cases the code it is given before resolving
-      // `assets/svg/<code>.svg`, and the generator upper cases the file name
-      // into a `Flag` constant, see tool/generate_flag.dart.
+      // `assets/svg/<code>.svg`, and the generator turns the file name into a
+      // `Flag` constant, see tool/generate_flag.dart.
       for (final isoCode in Flag.values) {
-        expect(isoCode, matches(RegExp(r'^[a-z][a-z0-9_]*$')), reason: isoCode);
+        expect(
+          isoCode,
+          matches(RegExp(r'^[a-z][a-z0-9_-]*$')),
+          reason: isoCode,
+        );
       }
     });
 
@@ -146,6 +150,7 @@ void main() {
       expect(Flag.US, 'us');
       expect(Flag.FR, 'fr');
       expect(Flag.XX, 'xx');
+      expect(Flag.ES_CT, 'es-ct');
     });
   });
 
@@ -186,6 +191,25 @@ void main() {
           fallback.lengthInBytes,
         ),
       );
+    });
+
+    test('region flags do not fall back to the "?" flag', () async {
+      final fallback = await CircleFlag('xx').loader.loadBytes(null);
+
+      for (final isoCode in ['es-ct', 'ES-CT', Flag.ES_CT, Flag.EU]) {
+        final flag = await CircleFlag(isoCode).loader.loadBytes(null);
+
+        expect(
+          flag.buffer.asUint8List(flag.offsetInBytes, flag.lengthInBytes),
+          isNot(
+            fallback.buffer.asUint8List(
+              fallback.offsetInBytes,
+              fallback.lengthInBytes,
+            ),
+          ),
+          reason: isoCode,
+        );
+      }
     });
 
     test('preloads from a custom asset bundle', () async {

@@ -51,20 +51,22 @@ generator removes that mask, because `CircleFlag` clips the flag to its `shape`
 and a masked flag can only be round. It refuses to run on any other mask, that
 one has to be removed by hand.
 
-**File name rules.** A flag file name has to be lower case and, once upper
-cased, a valid Dart identifier. That is what makes `CircleFlag('us')`,
-`CircleFlag('US')` and `Flag.US` resolve the same asset:
+**File name rules.** A flag file name has to be lower case and start with a
+letter, followed by letters, digits, `-` or `_`. That is what makes
+`CircleFlag('us')`, `CircleFlag('US')` and `Flag.US` resolve the same asset:
 
 | File | Constant | Code |
 | --- | --- | --- |
 | `us.svg` | `Flag.US` | `'us'` |
-| `us_in.svg` | `Flag.US_IN` | `'us_in'` |
+| `es-ct.svg` | `Flag.ES_CT` | `'es-ct'` |
 
-Upstream files with a `-` (`us-in.svg`, `gb-con.svg`, language flags such as
-`northern_cyprus.svg`) have to be renamed when they are imported into
-`assets/svg/`, hence `us-in.svg` becomes `us_in.svg`. The generator refuses to
-run on names it cannot turn into a constant, since a `-` would generate invalid
-Dart.
+Keep the upstream file name. A `-` stays in the code and becomes a `_` in the
+constant, since it is not allowed in a Dart identifier. The generator refuses to
+run on names it cannot turn into a constant, or when two files would get the same
+one.
+
+**Aliases.** Some upstream files only hold the name of another flag, for example
+`eu.svg` holds `european_union.svg`. Copy the content of that other flag instead.
 
 `xx.svg` is the fallback that is rendered for unknown codes. Removing a flag is
 a breaking change: mention it in `CHANGELOG.md` and bump the major version.

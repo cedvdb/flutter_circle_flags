@@ -1,4 +1,10 @@
 ## [Unreleased]
+* added 33 flags, most of them were removed in 5.0.0: `eu`, the missing countries
+  (`aq`, `bv`, `gs`, `hm`, `pn`, `tf`, `um`) and 25 regions such as `es-ct` and
+  `gb-eng`. They are part of `Flag.values` too, so it is no longer a list of
+  countries only
+* the flag generator accepts codes with a `-`, `es-ct.svg` is exposed as
+  `Flag.ES_CT`
 * synced 31 flags with hatscripts, among them the new flag of Syria
 * fixed `shape`, every flag was cut to a circle since 5.0.0: `shape: null` shows
   a square flag again and custom shapes are followed. Flags are still round by

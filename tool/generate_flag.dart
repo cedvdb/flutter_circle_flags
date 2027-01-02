@@ -10,9 +10,9 @@ import 'package:path/path.dart' as p;
 ///
 /// A file name has to be lower case, because `CircleFlag` lower cases the code
 /// it is given before resolving `assets/svg/<code>.svg`, and it has to be a
-/// valid Dart identifier once upper cased, because it becomes a `Flag`
-/// constant. Upstream names such as `us-in.svg` therefore have to be renamed
-/// (`us_in.svg`, used as `Flag.US_IN` or `CircleFlag('us_in')`).
+/// valid Dart identifier once upper cased and every `-` is replaced by a `_`,
+/// because it becomes a `Flag` constant. The code itself keeps its `-`:
+/// `es-ct.svg` is used as `Flag.ES_CT` or `CircleFlag('es-ct')`.
 ///
 /// Upstream flags are masked to a circle. The mask is removed from the files in
 /// `assets/svg`, `CircleFlag` clips the flag to its `shape` instead.
@@ -57,9 +57,23 @@ void main(List<String> arguments) {
       ..writeln('   ${invalidNames.join(', ')}')
       ..writeln(
         '   File names have to match ${_assetNamePattern.pattern}: lower case '
-        'and, once upper cased, a valid Dart identifier.',
-      )
-      ..writeln('   Rename e.g. `us-in.svg` to `us_in.svg`.');
+        'letters, digits, `-` and `_`, starting with a letter.',
+      );
+    exit(1);
+  }
+
+  // `es-ct.svg` and `es_ct.svg` would both be exposed as `Flag.ES_CT`.
+  final namesByConstant = <String, List<String>>{};
+  for (final svg in svgFiles) {
+    namesByConstant
+        .putIfAbsent(_constantName(svg), () => [])
+        .add(p.basename(svg.path));
+  }
+  final clashes = namesByConstant.values.where((names) => names.length > 1);
+  if (clashes.isNotEmpty) {
+    stderr
+      ..writeln('❌ Flag files in $svgDirPath with the same constant:')
+      ..writeln('   ${clashes.map((names) => names.join(' and ')).join(', ')}');
     exit(1);
   }
 
@@ -81,16 +95,16 @@ void main(List<String> arguments) {
   // List of all values
   buffer.writeln('  static const values = <String>[');
   for (final svg in svgFiles) {
-    final constName = p.basenameWithoutExtension(svg.path).toUpperCase();
-    buffer.writeln('    $constName,');
+    buffer.writeln('    ${_constantName(svg)},');
   }
   buffer.writeln('  ];\n');
 
   // Constants
   for (final svg in svgFiles) {
     final baseName = p.basenameWithoutExtension(svg.path);
-    final constName = baseName.toUpperCase();
-    buffer.writeln("  static const String $constName = '$baseName';");
+    buffer.writeln(
+      "  static const String ${_constantName(svg)} = '$baseName';",
+    );
   }
 
   buffer.writeln('}');
@@ -154,6 +168,11 @@ final _circleMaskPattern = RegExp(
   r'<circle cx="256" cy="256" r="256" fill="#fff"/></mask>',
 );
 
-/// Flag file names that are lower case and, once upper cased, a valid Dart
-/// identifier: `us.svg` is exposed as `Flag.US`, `us_in.svg` as `Flag.US_IN`.
-final _assetNamePattern = RegExp(r'^[a-z][a-z0-9_]*$');
+/// The name of the `Flag` constant of [svg]: `US` for `us.svg`, `ES_CT` for
+/// `es-ct.svg`.
+String _constantName(File svg) =>
+    p.basenameWithoutExtension(svg.path).toUpperCase().replaceAll('-', '_');
+
+/// Flag file names that are lower case and that [_constantName] turns into a
+/// valid Dart identifier.
+final _assetNamePattern = RegExp(r'^[a-z][a-z0-9_-]*$');
